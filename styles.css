@@ -1,0 +1,1853 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa502 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+#fecha {
+    color: #888;
+    font-weight: 500;
+}
+
+.tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tab-button {
+    padding: 15px 30px;
+    background: rgba(30, 30, 30, 0.9);
+    color: #e0e0e0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+    transform: translateY(-2px);
+    background: rgba(40, 40, 40, 0.9);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tab-button.active {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa502 100%);
+    color: white;
+    border: none;
+    transform: scale(1.05);
+}
+
+.tab-content {
+    display: none;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+/* ================================== */
+/* MESAS OPTIMIZADAS PARA TPV TÁCTIL */
+/* ================================== */
+
+.mesas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+}
+
+.mesa {
+    background: rgba(30, 30, 30, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mesa::before {
+    content: '🪑';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.05;
+    right: -30px;
+    bottom: -30px;
+    transform: rotate(-15deg);
+}
+
+.mesa:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.mesa.ocupada {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+.mesa h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.mesa p {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: #ffa502;
+}
+
+.mesa.ocupada::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 16px;
+    height: 16px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 107, 107, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+    }
+}
+
+/* Para tablets y pantallas grandes */
+@media (min-width: 768px) {
+    .mesas-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .mesa {
+        min-height: 160px;
+        padding: 30px;
+    }
+
+    .mesa h3 {
+        font-size: 1.8em;
+        margin-bottom: 10px;
+    }
+
+    .mesa p {
+        font-size: 1.4em;
+    }
+}
+
+/* Para pantallas extra grandes */
+@media (min-width: 1400px) {
+    .mesas-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .mesa {
+        min-height: 170px;
+        padding: 35px;
+    }
+
+    .mesa h3 {
+        font-size: 1.9em;
+    }
+
+    .mesa p {
+        font-size: 1.5em;
+    }
+}
+
+/* ================================== */
+/* MODAL TPV CON 2 COLUMNAS */
+/* ================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    background: rgba(20, 20, 20, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 2% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: slideIn 0.3s ease;
+}
+
+/* MODAL DE COBRO MÁS GRANDE PARA TPV */
+#modalCobro .modal-content {
+    max-width: 900px;
+    width: 95%;
+    padding: 40px;
+    margin: 1% auto;
+}
+
+#modalCobro h2 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+#modalCobro #totalACobrar {
+    font-size: 4em !important;
+    font-weight: 900 !important;
+    padding: 25px !important;
+    margin: 20px 0 !important;
+}
+
+#modalCobro select,
+#modalCobro input {
+    font-size: 1.8em !important;
+    padding: 20px !important;
+    min-height: 60px !important;
+}
+
+#modalCobro #cambioCalculado {
+    font-size: 2.5em !important;
+    font-weight: bold !important;
+}
+
+#modalCobro .btn-success,
+#modalCobro .btn-primary {
+    font-size: 1.8em !important;
+    padding: 20px 40px !important;
+    min-height: 70px !important;
+    min-width: 200px !important;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* MODAL DE MESA ESPECÍFICO - 2 COLUMNAS */
+#mesaModal .modal-content {
+    width: 98%;
+    height: 95vh;
+    max-width: none;
+    margin: 2.5% auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid rgba(255, 107, 107, 0.2);
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98), rgba(25, 25, 25, 0.98));
+}
+
+/* Header del modal más compacto */
+#mesaModal h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.8em;
+    text-align: center;
+    padding: 10px 0;
+    border-bottom: 2px solid rgba(255, 107, 107, 0.3);
+    flex-shrink: 0;
+    color: #fff;
+}
+
+/* ================================== */
+/* PESTAÑAS DE CATEGORÍAS */
+/* ================================== */
+
+.categorias-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.categoria-tab {
+    padding: 12px 20px;
+    background: rgba(40, 40, 40, 0.9);
+    color: #e0e0e0;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.categoria-tab:hover {
+    transform: translateY(-2px);
+    background: rgba(50, 50, 50, 0.9);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.categoria-tab.active {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa502 100%);
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+/* Contenedor principal con columnas */
+.modal-body {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    min-height: 0;
+}
+
+/* Columna izquierda - Productos (70%) */
+.productos-section {
+    flex: 0 0 70%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Columna derecha - Ticket (30%) */
+.ticket-section {
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+
+/* ================================== */
+/* TICKET COMPACTO SIN SCROLL */
+/* ================================== */
+
+.ticket {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.98), rgba(25, 25, 25, 0.98));
+    border: 3px solid rgba(255, 165, 2, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -5px 20px rgba(255, 165, 2, 0.2);
+    min-height: 0;
+}
+
+.ticket h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+    color: #ffa502;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+#ticketItems {
+    flex: 1;
+    overflow: hidden;
+    margin-bottom: 15px;
+    padding-right: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    max-height: none;
+}
+
+/* Items del ticket más compactos y legibles */
+.ticket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 500;
+    color: #e0e0e0;
+    min-height: 28px;
+    flex-shrink: 0;
+}
+
+.ticket-item:last-child {
+    border-bottom: none;
+}
+
+/* Información del producto más clara */
+.ticket-item .producto-info {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-right: 10px;
+}
+
+/* Precio más destacado */
+.ticket-item .precio-info {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffa502;
+    white-space: nowrap;
+}
+
+/* Total MUY VISIBLE */
+.ticket .total {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ffa502;
+    text-align: center;
+    background: rgba(255, 165, 2, 0.15);
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 165, 2, 0.4);
+    margin-top: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+/* ================================== */
+/* BOTONES Y CONTROLES */
+/* ================================== */
+
+button {
+    padding: 12px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* BOTONES TPV MÁS GRANDES PARA TÁCTIL */
+#mesaModal>div:last-child button {
+    font-size: 1.6em !important;
+    padding: 20px 35px !important;
+    min-height: 65px !important;
+    min-width: 180px !important;
+    margin: 8px !important;
+    border-radius: 15px !important;
+}
+
+#mesaModal .btn-success {
+    background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+}
+
+#mesaModal .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+#mesaModal .btn-primary {
+    background: linear-gradient(135deg, #4a5568, #374151) !important;
+}
+
+.btn-primary {
+    background: #4a5568;
+    color: white;
+}
+
+.btn-success {
+    background: #22c55e;
+    color: white;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.2);
+}
+
+/* Botones del modal más compactos */
+#mesaModal>div:last-child {
+    margin-top: 15px;
+    flex-shrink: 0;
+}
+
+#mesaModal>div:last-child button {
+    min-height: 45px;
+    font-size: 16px;
+    padding: 12px 20px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 35px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #ff6b6b;
+}
+
+/* ================================== */
+/* FACTURACIÓN Y TABLAS */
+/* ================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: rgba(30, 30, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+.stat-card h4 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #888;
+}
+
+.stat-card .value {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #ffa502;
+}
+
+.facturacion-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: rgba(30, 30, 30, 0.9);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.facturacion-table th,
+.facturacion-table td {
+    padding: 15px;
+    text-align: left;
+    color: #e0e0e0;
+}
+
+.facturacion-table th {
+    background: rgba(255, 107, 107, 0.2);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.facturacion-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.facturacion-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+h3 {
+    color: #fff;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+/* ================================== */
+/* TECLADOS VIRTUALES */
+/* ================================== */
+
+/* Teclado Numérico Virtual */
+.teclado-numerico {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.teclado-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.teclado-display {
+    background: rgba(40, 40, 40, 0.9);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.teclado-display input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffa502;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: right;
+    outline: none;
+}
+
+.teclado-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.tecla-num {
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tecla-num:hover {
+    background: rgba(255, 107, 107, 0.2);
+    transform: translateY(-2px);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+.tecla-num:active {
+    transform: translateY(0);
+}
+
+.tecla-func {
+    background: rgba(60, 60, 60, 0.9);
+    color: #ffa502;
+}
+
+.tecla-func:hover {
+    background: rgba(255, 165, 2, 0.2);
+    border-color: rgba(255, 165, 2, 0.5);
+}
+
+.tecla-borrar {
+    font-size: 28px;
+}
+
+.tecla-ok {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    font-size: 32px;
+}
+
+.tecla-ok:hover {
+    background: rgba(34, 197, 94, 0.3);
+    border-color: rgba(34, 197, 94, 0.5);
+}
+
+.tecla-cero {
+    grid-column: span 2;
+}
+
+.tecla-cerrar {
+    width: 100%;
+    margin-top: 10px;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #ef4444;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tecla-cerrar:hover {
+    background: rgba(239, 68, 68, 0.3);
+}
+
+/* Teclado Completo Virtual */
+.teclado-completo {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    animation: slideUp 0.3s ease;
+    max-width: 90%;
+}
+
+.teclado-grid-completo {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tecla {
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 15px 10px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 45px;
+}
+
+.tecla:hover {
+    background: rgba(255, 107, 107, 0.2);
+    transform: translateY(-2px);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+.tecla:active {
+    transform: translateY(0);
+}
+
+.teclado-completo .tecla-ok {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.teclado-completo .tecla-ok:hover {
+    background: rgba(34, 197, 94, 0.3);
+    border-color: rgba(34, 197, 94, 0.5);
+    transform: translateY(-2px);
+}
+
+.teclado-completo .tecla-ok:active {
+    transform: translateY(0);
+}
+
+.tecla-espacio {
+    grid-column: span 8;
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+.tecla-espacio:hover {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+.teclado-fila-inferior {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#tecladoCompletoInput {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffa502;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: left;
+    outline: none;
+}
+
+/* ================================== */
+/* SWITCH CONFIGURACIÓN */
+/* ================================== */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(60, 60, 60, 0.9);
+    transition: 0.4s;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+.switch input:checked+.slider {
+    background-color: #ffa502;
+    border-color: #ffa502;
+}
+
+.switch input:checked+.slider:before {
+    transform: translateX(30px);
+}
+
+.switch:hover .slider {
+    box-shadow: 0 0 10px rgba(255, 165, 2, 0.5);
+}
+
+/* ================================== */
+/* RESPONSIVE DESIGN */
+/* ================================== */
+
+/* Responsive para teclados */
+@media (max-width: 768px) {
+    .teclado-numerico {
+        width: 95%;
+        bottom: 10px;
+    }
+
+    .tecla-num {
+        padding: 20px;
+        font-size: 20px;
+    }
+
+    .teclado-completo {
+        width: 95%;
+        bottom: 10px;
+        padding: 15px;
+    }
+
+    .tecla {
+        padding: 12px 8px;
+        font-size: 16px;
+        min-width: 35px;
+    }
+
+    .teclado-grid-completo {
+        gap: 5px;
+    }
+
+    /* Modal en móviles */
+    #mesaModal .modal-content {
+        width: 95%;
+        height: 90vh;
+        margin: 5% auto;
+    }
+
+    .modal-body {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .productos-section,
+    .ticket-section {
+        flex: none;
+    }
+
+    .categorias-tabs {
+        gap: 5px;
+    }
+
+    .categoria-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-height: 35px;
+    }
+}
+
+
+
+/* Optimización para pantallas táctiles */
+.dispositivo-tactil input[readonly] {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    cursor: pointer !important;
+}
+
+.dispositivo-tactil input[readonly]:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dispositivo-tactil input[readonly]:focus {
+    outline: 2px solid rgba(255, 165, 2, 0.5);
+    outline-offset: 2px;
+}
+
+/* ================================== */
+/* ANIMACIONES ADICIONALES */
+/* ================================== */
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animación de pulse para botón Pro */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 165, 2, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 165, 2, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 165, 2, 0);
+    }
+}
+
+/* ================================== */
+/* OPTIMIZACIONES FINALES */
+/* ================================== */
+
+/* Scrollbars personalizadas */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 107, 107, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 107, 107, 0.7);
+}
+
+/* Asegurar que el modal de mesa ocupe todo el espacio */
+#mesaModal {
+    backdrop-filter: blur(8px);
+}
+
+/* Evitar scroll horizontal */
+body {
+    overflow-x: hidden;
+}
+
+/* Asegurar tipografía consistente */
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================================== */
+/* OPTIMIZACIÓN MODAL COBRO TPV */
+/* ================================== */
+
+/* Botón "Exacto" más grande */
+#modalCobro button[onclick="establecerImporteExacto()"] {
+    font-size: 1.4em !important;
+    padding: 15px 25px !important;
+    min-height: 60px !important;
+}
+
+/* Labels más grandes y visibles */
+#modalCobro label {
+    font-size: 1.3em !important;
+    font-weight: 700 !important;
+    color: #ffa502 !important;
+}
+
+/* Sección de cambio más destacada */
+#modalCobro #seccionCambio {
+    padding: 25px !important;
+    border-radius: 15px !important;
+    margin: 20px 0 !important;
+}
+
+/* Contenedor de botones finales */
+#modalCobro>div:last-child {
+    margin-top: 30px !important;
+    gap: 20px !important;
+}
+
+/* Responsive para tablets */
+@media (min-width: 768px) {
+    #modalCobro .modal-content {
+        max-width: 1100px;
+        padding: 50px;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 5em !important;
+    }
+
+    #modalCobro .btn-success,
+    #modalCobro .btn-primary {
+        font-size: 2em !important;
+        padding: 25px 50px !important;
+        min-height: 80px !important;
+    }
+}
+
+/* ================================== */
+/* MODAL COBRO 100% RESPONSIVE TPV */
+/* ================================== */
+
+/* MÓVILES PEQUEÑOS (320px - 480px) */
+@media (max-width: 480px) {
+    #modalCobro .modal-content {
+        width: 98% !important;
+        padding: 20px !important;
+        margin: 2% auto !important;
+        max-width: none !important;
+    }
+
+    #modalCobro h2 {
+        font-size: 1.8em !important;
+        margin-bottom: 20px !important;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 2.8em !important;
+        padding: 20px !important;
+        margin: 15px 0 !important;
+    }
+
+    #modalCobro select,
+    #modalCobro input {
+        font-size: 1.4em !important;
+        padding: 15px !important;
+        min-height: 55px !important;
+    }
+
+    #modalCobro .btn-success,
+    #modalCobro .btn-primary {
+        font-size: 1.4em !important;
+        padding: 15px 25px !important;
+        min-height: 60px !important;
+        width: 100% !important;
+        margin: 8px 0 !important;
+    }
+
+    #modalCobro #cambioCalculado {
+        font-size: 2em !important;
+    }
+
+    /* Botones finales en columna */
+    #modalCobro>div:last-child {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+}
+
+/* MÓVILES MEDIANOS (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+    #modalCobro .modal-content {
+        width: 95% !important;
+        padding: 30px !important;
+        max-width: none !important;
+    }
+
+    #modalCobro h2 {
+        font-size: 2.2em !important;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 3.5em !important;
+        padding: 22px !important;
+    }
+
+    #modalCobro .btn-success,
+    #modalCobro .btn-primary {
+        font-size: 1.6em !important;
+        padding: 18px 35px !important;
+        min-height: 65px !important;
+    }
+
+    #modalCobro #cambioCalculado {
+        font-size: 2.2em !important;
+    }
+}
+
+/* TABLETS (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    #modalCobro .modal-content {
+        max-width: 950px !important;
+        width: 90% !important;
+        padding: 40px !important;
+    }
+
+    #modalCobro h2 {
+        font-size: 2.5em !important;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 4.2em !important;
+        padding: 30px !important;
+    }
+
+    #modalCobro select,
+    #modalCobro input {
+        font-size: 1.8em !important;
+        padding: 20px !important;
+    }
+
+    #modalCobro .btn-success,
+    #modalCobro .btn-primary {
+        font-size: 1.8em !important;
+        padding: 22px 45px !important;
+        min-height: 75px !important;
+    }
+
+    #modalCobro #cambioCalculado {
+        font-size: 2.5em !important;
+    }
+
+    /* Botones en fila */
+    #modalCobro>div:last-child {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 25px !important;
+    }
+}
+
+/* PANTALLAS GRANDES (1025px+) */
+@media (min-width: 1025px) {
+    #modalCobro .modal-content {
+        max-width: 1200px !important;
+        width: 85% !important;
+        padding: 60px !important;
+    }
+
+    #modalCobro h2 {
+        font-size: 3em !important;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 5.5em !important;
+        padding: 40px !important;
+        margin: 25px 0 !important;
+    }
+
+    #modalCobro select,
+    #modalCobro input {
+        font-size: 2em !important;
+        padding: 25px !important;
+        min-height: 70px !important;
+    }
+
+    #modalCobro .btn-success,
+    #modalCobro .btn-primary {
+        font-size: 2.2em !important;
+        padding: 30px 60px !important;
+        min-height: 90px !important;
+        min-width: 250px !important;
+    }
+
+    #modalCobro #cambioCalculado {
+        font-size: 3em !important;
+    }
+
+    #modalCobro label {
+        font-size: 1.5em !important;
+    }
+
+    /* Botón "Exacto" más grande */
+    #modalCobro button[onclick="establecerImporteExacto()"] {
+        font-size: 1.6em !important;
+        padding: 20px 30px !important;
+        min-height: 65px !important;
+    }
+}
+
+/* ORIENTACIÓN LANDSCAPE EN TABLETS */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    #modalCobro .modal-content {
+        width: 95% !important;
+        max-height: 90vh !important;
+        overflow-y: auto !important;
+    }
+
+    #modalCobro h2 {
+        font-size: 2.2em !important;
+        margin-bottom: 20px !important;
+    }
+
+    #modalCobro #totalACobrar {
+        font-size: 3.8em !important;
+        padding: 20px !important;
+        margin: 15px 0 !important;
+    }
+}
+
+/* FORZAR ESTILOS IMPORTANTES */
+#modalCobro {
+    z-index: 2000 !important;
+}
+
+#modalCobro .modal-content {
+    transform: none !important;
+    animation: slideInScale 0.3s ease !important;
+}
+
+@keyframes slideInScale {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ============================================= */
+/* TPV REAL PROFESIONAL - GRID RESPONSIVE */
+/* ============================================= */
+
+#productosGrid {
+    width: 100% !important;
+    height: 100% !important;
+    display: grid !important;
+    gap: 10px !important;
+    padding: 10px !important;
+    overflow: hidden !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(3, minmax(120px, 1fr)) !important;
+}
+
+/* Container del grid con altura fija */
+.productos-grid-container {
+    flex: 1 !important;
+    min-height: 400px !important;
+    max-height: 500px !important;
+    overflow: hidden !important;
+    padding: 5px !important;
+    background: rgba(20, 20, 20, 0.5);
+    border-radius: 10px;
+}
+
+/* Container del grid con altura fija */
+.productos-grid-container {
+    flex: 1 !important;
+    height: 450px !important;
+    overflow: hidden !important;
+    padding: 5px !important;
+}
+
+
+#productosGrid button:hover {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.3), rgba(255, 165, 2, 0.3)) !important;
+    transform: translateY(-2px) !important;
+    border-color: #ffa502 !important;
+}
+
+#productosGrid button:active {
+    transform: scale(0.95) !important;
+}
+
+#productosGrid button.agotado {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Elementos dentro del botón con clases específicas */
+.producto-emoji {
+    font-size: 35px !important;
+    margin-bottom: 5px !important;
+    line-height: 1 !important;
+}
+
+.producto-nombre {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    margin-bottom: 4px !important;
+    line-height: 1.2 !important;
+}
+
+.producto-precio {
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #ffa502 !important;
+    margin-bottom: 3px !important;
+}
+
+.producto-stock {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    margin-top: 2px !important;
+}
+
+/* Celda vacía invisible */
+.producto-empty {
+    visibility: hidden !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Paginación mejorada */
+.productos-paginacion-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 10px !important;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a) !important;
+    border-radius: 10px !important;
+    margin-bottom: 8px !important;
+    border: 2px solid rgba(255, 165, 2, 0.3) !important;
+    height: 50px !important;
+}
+
+.btn-pagina-categoria {
+    padding: 10px 18px !important;
+    background: linear-gradient(135deg, #4a5568, #374151) !important;
+    color: white !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    min-width: 100px !important;
+}
+
+.btn-pagina-categoria:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff6b6b, #ffa502) !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-pagina-categoria:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+    background: #333 !important;
+}
+
+.indicador-pagina {
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #ffa502 !important;
+    padding: 6px 12px !important;
+    background: rgba(255, 165, 2, 0.15) !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 165, 2, 0.3) !important;
+}
+
+/* Sección de productos correcta */
+.productos-section {
+    flex: 0 0 68% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+}
+
+/* Ticket más pequeño */
+.ticket-section {
+    flex: 0 0 32% !important;
+    overflow-y: auto !important;
+}
+
+/* Dots de paginación */
+.productos-dots {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    height: 30px !important;
+}
+
+.dot-pagina {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.dot-pagina.active {
+    background: #ffa502 !important;
+    transform: scale(1.4) !important;
+}
+
+/* TABLET - 4x3 grid */
+@media (min-width: 768px) and (max-width: 1199px) {
+    #productosGrid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(3, 1fr) !important;
+    }
+
+    .producto-emoji {
+        font-size: 40px !important;
+    }
+
+    .producto-nombre {
+        font-size: 14px !important;
+    }
+
+    .producto-precio {
+        font-size: 17px !important;
+    }
+}
+
+/* PANTALLAS GRANDES - 5x3 grid */
+@media (min-width: 1200px) {
+    #productosGrid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        grid-template-rows: repeat(3, 1fr) !important;
+    }
+
+    .productos-grid-container {
+        height: 500px !important;
+    }
+
+    .producto-emoji {
+        font-size: 42px !important;
+    }
+
+    .producto-nombre {
+        font-size: 15px !important;
+    }
+
+    .producto-precio {
+        font-size: 18px !important;
+    }
+
+    .btn-pagina-categoria {
+        padding: 12px 25px !important;
+        font-size: 15px !important;
+        min-width: 120px !important;
+    }
+}
+
+/* MÓVILES - Vista responsive */
+@media (max-width: 767px) {
+    .modal-body {
+        flex-direction: column !important;
+    }
+
+    .productos-section {
+        height: 55vh !important;
+        flex: none !important;
+        width: 100% !important;
+    }
+
+    .ticket-section {
+        flex: none !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .productos-grid-container {
+        height: 350px !important;
+    }
+
+    #productosGrid button {
+        min-height: 100px !important;
+    }
+
+    .producto-emoji {
+        font-size: 30px !important;
+    }
+
+    .producto-nombre {
+        font-size: 12px !important;
+    }
+
+    .producto-precio {
+        font-size: 14px !important;
+    }
+}
+
+/* Animación de pulse */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 0.3s ease !important;
+}
+
+/* Botones TPV optimizados para táctil */
+#productosGrid button,
+#productosGrid .producto-btn-tpv {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 110px !important;
+    background: linear-gradient(135deg, #2d2d2d, #1f1f1f) !important;
+    border: 2px solid rgba(255, 165, 2, 0.3) !important;
+    color: white !important;
+    border-radius: 15px !important;
+    padding: 8px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    transition: all 0.15s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+#productosGrid button:hover:not(.agotado) {
+    background: linear-gradient(135deg, rgba(255, 165, 2, 0.2), rgba(255, 107, 107, 0.2)) !important;
+    border-color: #ffa502 !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 5px 15px rgba(255, 165, 2, 0.3) !important;
+}
+
+#productosGrid button:active:not(.agotado) {
+    transform: scale(0.95) !important;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+}
+
+#productosGrid button.agotado {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    background: linear-gradient(135deg, #1a1a1a, #0f0f0f) !important;
+    border-color: rgba(255, 107, 107, 0.3) !important;
+}
+
+/* Elementos dentro del botón */
+.producto-emoji {
+    font-size: 32px !important;
+    margin-bottom: 3px !important;
+    line-height: 1 !important;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+.producto-nombre {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin: 2px 0 !important;
+    line-height: 1.1 !important;
+    max-width: 90% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.producto-precio {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #ffa502 !important;
+    margin: 2px 0 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.producto-stock {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    margin-top: 1px !important;
+    padding: 2px 6px !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border-radius: 10px !important;
+}
+
+/* ===== RESPONSIVE TPV MEJORADO ===== */
+
+/* Tablets (768px - 1024px) - Grid 4x3 */
+@media (min-width: 768px) and (max-width: 1199px) {
+    #productosGrid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(3, minmax(130px, 1fr)) !important;
+    }
+
+    .productos-grid-container {
+        min-height: 420px !important;
+    }
+
+    .producto-emoji {
+        font-size: 36px !important;
+    }
+
+    .producto-nombre {
+        font-size: 13px !important;
+    }
+}
+
+/* Pantallas grandes (1200px+) - Grid 5x3 */
+@media (min-width: 1200px) {
+    #productosGrid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        grid-template-rows: repeat(3, minmax(140px, 1fr)) !important;
+    }
+
+    .productos-grid-container {
+        min-height: 450px !important;
+        max-height: 550px !important;
+    }
+
+    .producto-emoji {
+        font-size: 38px !important;
+    }
+
+    .producto-nombre {
+        font-size: 14px !important;
+    }
+
+    .producto-precio {
+        font-size: 16px !important;
+    }
+}
+
+/* Móviles portrait */
+@media (max-width: 767px) and (orientation: portrait) {
+    #productosGrid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: repeat(3, minmax(100px, 1fr)) !important;
+    }
+
+    .productos-grid-container {
+        min-height: 320px !important;
+        max-height: 380px !important;
+    }
+}
+
+/* Móviles landscape */
+@media (max-width: 767px) and (orientation: landscape) {
+    #productosGrid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(2, minmax(90px, 1fr)) !important;
+    }
+
+    .productos-grid-container {
+        min-height: 200px !important;
+        max-height: 250px !important;
+    }
+
+    .producto-emoji {
+        font-size: 28px !important;
+    }
+
+    .producto-nombre {
+        font-size: 11px !important;
+    }
+}
